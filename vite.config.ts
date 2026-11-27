@@ -11,6 +11,7 @@ export default defineConfig({
     proxy: {
       '/theme.css': { target: MAIN_SITE, changeOrigin: true },
       '/ui-tabs.js': { target: MAIN_SITE, changeOrigin: true },
+      '/site-footer.js': { target: MAIN_SITE, changeOrigin: true },
     },
   },
 });

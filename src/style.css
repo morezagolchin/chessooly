@@ -66,6 +66,11 @@
   margin-bottom: var(--gap);
 }
 
+/* The footer (from the theme) sits half a --gap below the boxes. */
+site-footer {
+  margin-top: calc(var(--gap) / -2);
+}
+
 /* The modes: two vertical tab tracks (game modes, training), with the yellow
    tile over the one that's on. */
 .sidebar {
