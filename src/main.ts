@@ -308,7 +308,7 @@ function askPromotion(from: Square, to: Square) {
     ...pieces.map(([piece, role]) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'promotion-piece cg-wrap';
+      button.className = 'ui-button promotion-piece cg-wrap';
       button.setAttribute('aria-label', role);
       button.innerHTML = `<piece class="${color} ${role}"></piece>`;
       button.addEventListener('click', () => {

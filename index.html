@@ -4,86 +4,93 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#C0BEB6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#2F3331" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#E7E6E7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#333138" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>chessooly</title>
+    <!-- The shared look of morezagolchin.github.io (vite-ignore: loaded at runtime from the main site). -->
+    <link rel="stylesheet" href="/theme.css" vite-ignore />
+    <script src="/ui-tabs.js" defer vite-ignore></script>
   </head>
   <body>
-    <div class="pieces-bg" aria-hidden="true"></div>
+    <div class="ui-pattern-bg pieces-bg" aria-hidden="true"></div>
 
-    <header class="topbar">
-      <h1>chessooly</h1>
+    <header class="topbar ui-box">
+      <nav class="ui-tabs" aria-label="chessooly">
+        <h1 class="ui-tab" aria-current="page">chessooly</h1>
+      </nav>
       <span id="mode" class="mode">Local game · pass and play</span>
     </header>
 
     <main class="app-shell">
-      <aside class="sidebar" aria-label="Game modes">
-        <p class="sidebar-label">Game modes</p>
+      <aside class="sidebar ui-box" aria-label="Game modes">
+        <p class="sidebar-label ui-label">Game modes</p>
+        <div class="ui-tabs ui-tabs-vertical">
+          <button type="button" class="ui-tab mode-option is-active" data-variant="classic" aria-pressed="true">
+            <span class="mode-name">Classic</span>
+            <span class="mode-meta">Standard rules</span>
+          </button>
 
-        <button type="button" class="mode-option is-active" data-variant="classic" aria-pressed="true">
-          <span class="mode-name">Classic</span>
-          <span class="mode-meta">Standard rules</span>
-        </button>
+          <button type="button" class="ui-tab mode-option" data-variant="disguised" aria-pressed="false">
+            <span class="mode-name">Disguised</span>
+            <span class="mode-meta">Every piece looks like a pawn</span>
+          </button>
 
-        <button type="button" class="mode-option" data-variant="disguised" aria-pressed="false">
-          <span class="mode-name">Disguised</span>
-          <span class="mode-meta">Every piece looks like a pawn</span>
-        </button>
+          <button type="button" class="ui-tab mode-option" data-variant="disguised-opponent" aria-pressed="false">
+            <span class="mode-name">Disguised opponent</span>
+            <span class="mode-meta">Their pieces look like pawns</span>
+          </button>
 
-        <button type="button" class="mode-option" data-variant="disguised-opponent" aria-pressed="false">
-          <span class="mode-name">Disguised opponent</span>
-          <span class="mode-meta">Their pieces look like pawns</span>
-        </button>
+          <button type="button" class="ui-tab mode-option" data-variant="disguised-self" aria-pressed="false">
+            <span class="mode-name">Disguised self</span>
+            <span class="mode-meta">Your own pieces look like pawns</span>
+          </button>
 
-        <button type="button" class="mode-option" data-variant="disguised-self" aria-pressed="false">
-          <span class="mode-name">Disguised self</span>
-          <span class="mode-meta">Your own pieces look like pawns</span>
-        </button>
+          <button type="button" class="ui-tab mode-option" data-variant="invisible" aria-pressed="false">
+            <span class="mode-name">Invisible</span>
+            <span class="mode-meta">You can't see any pieces</span>
+          </button>
 
-        <button type="button" class="mode-option" data-variant="invisible" aria-pressed="false">
-          <span class="mode-name">Invisible</span>
-          <span class="mode-meta">You can't see any pieces</span>
-        </button>
+          <button type="button" class="ui-tab mode-option" data-variant="points" aria-pressed="false">
+            <span class="mode-name">Points</span>
+            <span class="mode-meta">Invisible pieces, peeks cost points</span>
+          </button>
+        </div>
 
-        <button type="button" class="mode-option" data-variant="points" aria-pressed="false">
-          <span class="mode-name">Points</span>
-          <span class="mode-meta">Invisible pieces, peeks cost points</span>
-        </button>
+        <p class="sidebar-label ui-label">Training</p>
+        <div class="ui-tabs ui-tabs-vertical">
+          <button type="button" class="ui-tab mode-option" data-training="coordinates" aria-pressed="false">
+            <span class="mode-name">Coordinates</span>
+            <span class="mode-meta">Click the square that's named</span>
+          </button>
 
-        <p class="sidebar-label">Training</p>
-
-        <button type="button" class="mode-option" data-training="coordinates" aria-pressed="false">
-          <span class="mode-name">Coordinates</span>
-          <span class="mode-meta">Click the square that's named</span>
-        </button>
-
-        <button type="button" class="mode-option" data-training="knights-tour" aria-pressed="false">
-          <span class="mode-name">Knight's tour</span>
-          <span class="mode-meta">Visit every square once</span>
-        </button>
+          <button type="button" class="ui-tab mode-option" data-training="knights-tour" aria-pressed="false">
+            <span class="mode-name">Knight's tour</span>
+            <span class="mode-meta">Visit every square once</span>
+          </button>
+        </div>
       </aside>
 
       <div class="layout">
-        <section class="board-area">
+        <section class="board-area ui-box">
           <div id="board" class="board"></div>
           <p id="coord-prompt" class="coord-prompt trainer-ui" data-training="coordinates" aria-live="polite" hidden></p>
           <div id="promotion" class="promotion" hidden>
             <div class="promotion-box" role="dialog" aria-label="Choose promotion piece">
               <p>Promote to</p>
               <div class="promotion-choices"></div>
-              <button type="button" class="link" data-action="cancel-promotion">Cancel</button>
+              <button type="button" class="ui-button link" data-action="cancel-promotion">Cancel</button>
             </div>
           </div>
         </section>
 
-        <aside class="panel">
+        <aside class="panel ui-box">
           <div class="trainer-panel trainer-ui" data-training="coordinates" hidden>
             <p id="coord-status" class="status" aria-live="polite"></p>
             <p class="hint">Click the square named under the board. Keep going until you miss one.</p>
             <div class="controls">
-              <button type="button" id="coord-replay" class="primary" data-action="replay" hidden>Replay</button>
-              <button type="button" data-action="flip">Flip board</button>
+              <button type="button" id="coord-replay" class="ui-button primary" data-action="replay" hidden>Replay</button>
+              <button type="button" class="ui-button" data-action="flip">Flip board</button>
             </div>
           </div>
 
@@ -94,9 +101,9 @@
               Visited squares are numbered in the order you reached them.
             </p>
             <div class="controls">
-              <button type="button" data-action="tour-undo">Undo</button>
-              <button type="button" data-action="tour-restart">New tour</button>
-              <button type="button" data-action="flip">Flip board</button>
+              <button type="button" class="ui-button" data-action="tour-undo">Undo</button>
+              <button type="button" class="ui-button" data-action="tour-restart">New tour</button>
+              <button type="button" class="ui-button" data-action="flip">Flip board</button>
             </div>
           </div>
 
@@ -104,7 +111,7 @@
 
           <div class="points-bar points-only">
             <p id="points" class="points"></p>
-            <button type="button" id="peek" data-action="peek">Peek</button>
+            <button type="button" class="ui-button" id="peek" data-action="peek">Peek</button>
           </div>
 
           <p class="hint disguised-only">
@@ -125,9 +132,9 @@
           </p>
 
           <div class="controls local-only">
-            <button type="button" data-action="new">New game</button>
-            <button type="button" data-action="undo">Undo</button>
-            <button type="button" data-action="flip">Flip board</button>
+            <button type="button" class="ui-button" data-action="new">New game</button>
+            <button type="button" class="ui-button" data-action="undo">Undo</button>
+            <button type="button" class="ui-button" data-action="flip">Flip board</button>
           </div>
 
           <label class="toggle local-only">
@@ -136,25 +143,25 @@
           </label>
 
           <div class="controls online-only">
-            <button type="button" data-action="resign">Resign</button>
-            <button type="button" data-action="rematch">Rematch</button>
-            <button type="button" data-action="flip">Flip board</button>
-            <button type="button" class="link" data-action="leave">Leave game</button>
+            <button type="button" class="ui-button" data-action="resign">Resign</button>
+            <button type="button" class="ui-button" data-action="rematch">Rematch</button>
+            <button type="button" class="ui-button" data-action="flip">Flip board</button>
+            <button type="button" class="ui-button link" data-action="leave">Leave game</button>
           </div>
 
           <section class="online card">
             <h2>Play a friend online</h2>
             <div id="online-idle">
               <p class="hint">Create an invite link and send it to your friend. Moves go directly between your browsers.</p>
-              <button type="button" class="primary" data-action="invite">Create invite link</button>
+              <button type="button" class="ui-button primary" data-action="invite">Create invite link</button>
             </div>
             <div id="online-invite" hidden>
               <label class="hint" for="invite-link">Send this link to your friend:</label>
               <div class="invite-row">
                 <input id="invite-link" type="text" readonly />
-                <button type="button" data-action="copy-link">Copy</button>
+                <button type="button" class="ui-button" data-action="copy-link">Copy</button>
               </div>
-              <p class="hint">Waiting for your friend to join… <button type="button" class="link" data-action="leave">Cancel</button></p>
+              <p class="hint">Waiting for your friend to join… <button type="button" class="ui-button link" data-action="leave">Cancel</button></p>
             </div>
             <p id="online-info" class="hint" aria-live="polite"></p>
           </section>

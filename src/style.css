@@ -1,110 +1,30 @@
-/* Look and palette follow morezagolchin.github.io (its style.css). */
+/* Colours, fonts, spacing and the ui-* boxes, tabs, buttons and labels come
+   from morezagolchin.github.io's /theme.css (linked in index.html); anything
+   here overrides it. This file adds chessooly's own parts. */
 :root {
-  color-scheme: light dark;
-
-  --bg: #c0beb6;
-  --surface: #e3ddcd;
-  --border: rgb(139 136 128 / 0.45); /* #8b8880 */
-  /* Border around the top bar, sidebar, board and side panel. */
-  --section-border: 5px solid var(--border);
-  --text: #2f3331;
-  /* #2f3331 and #8b8880 mixed: #8b8880 alone is too faint for text on #e3ddcd. */
-  --muted: #5d5e59;
-  /* Links and focus rings. */
-  --link: #2f3331;
-  /* Fills only (selected mode, primary buttons, game over): too light for text on light backgrounds. */
-  --accent: #f6e84a;
-  --on-accent: #2f3331;
-  /* Plain buttons and hovered modes. */
-  --control: rgb(139 136 128 / 0.22);
-  --control-hover: rgb(139 136 128 / 0.38);
-  --pattern: rgb(139 136 128 / 0.3);
-
-  /* Board squares. The dark squares (#8b8880) are drawn by the cg-board background image. */
+  /* Board squares. The dark squares (#8b8880) are drawn by the cg-board background
+     image. The board keeps its own colours and stays light in dark mode. */
   --square-light: #e3ddcd;
-
-  /* Spacing between the boxes and the window edges. */
-  --gap: clamp(1.25rem, 2vw, 1.75rem);
-  /* Padding inside the boxes. */
-  --pad: clamp(1rem, 2vw, 1.25rem);
-  --radius: 8px;
-  /* Corners of things inset in a box, like the modes in the sidebar. */
-  --inset: 0.3rem;
-  --inner-radius: calc(var(--radius) - var(--inset));
   --shell: 1280px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #2f3331;
-    --surface: #383c39; /* #2f3331 lifted slightly toward #8b8880 */
-    --border: rgb(139 136 128 / 0.3);
-    --text: #e3ddcd;
-    --muted: #c0beb6;
-    --link: #f6e84a;
-    --control: rgb(139 136 128 / 0.2);
-    --control-hover: rgb(139 136 128 / 0.34);
-    --pattern: rgb(139 136 128 / 0.14);
     --square-light: #c0beb6;
   }
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-body {
-  min-height: 100vh;
-  min-height: 100dvh;
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 1rem/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-}
-
-:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* Chess piece background: fixed to the viewport, so the page scrolls over it.
-   Filled by pieces-bg.ts. The fonts are ones that have the chess symbols. */
+/* Chess piece background (a .ui-pattern-bg), filled by pieces-bg.ts. The fonts
+   are ones that have the chess symbols. */
 .pieces-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  padding: 0.25rem 0.5rem;
-  color: var(--pattern);
   font: 1.125rem/1.6 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif;
   letter-spacing: 0.45em;
-  word-break: break-all;
-  user-select: none;
-  pointer-events: none;
 }
 
 /* Wider than the window by more than one piece, so every row reaches the right
    edge and is cut off there, like the last rows at the bottom. */
 .pieces-bg > div {
   width: calc(100% + 3em);
-}
-
-/* A box like the site's panels and tab bars. */
-.topbar,
-.sidebar,
-.board-area,
-.panel {
-  background: var(--surface);
-  border: var(--section-border);
-  border-radius: var(--radius);
 }
 
 .topbar,
@@ -115,29 +35,26 @@ body {
   margin: 0 auto;
 }
 
-/* Laid out like one of the site's tab bars, with the name as the selected tab. */
+/* A tab track with the name as the selected tab, then the current game. */
 .topbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 0.9rem;
+  gap: 0.25rem 0.3rem;
   margin-top: var(--gap);
   margin-bottom: calc(var(--gap) / 2);
   padding: var(--inset);
 }
 
 .topbar h1 {
-  margin: 0;
-  padding: 0.45rem 0.9rem;
-  background: var(--accent);
-  border-radius: var(--inner-radius);
-  color: var(--on-accent);
   font-size: 1.05rem;
   font-weight: 700;
-  line-height: 1.4;
+  cursor: default;
 }
 
+/* Padded rather than spaced, so it keeps off the edge when it wraps below. */
 .mode {
+  padding: 0 0.6rem;
   color: var(--muted);
   font-size: 0.95rem;
   font-weight: 600;
@@ -149,7 +66,8 @@ body {
   margin-bottom: var(--gap);
 }
 
-/* The modes are a vertical tab bar. */
+/* The modes: two vertical tab tracks (game modes, training), with the yellow
+   tile over the one that's on. */
 .sidebar {
   position: sticky;
   top: var(--gap);
@@ -158,20 +76,14 @@ body {
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
   padding: var(--inset);
 }
 
 .sidebar-label {
-  margin: 0.5rem 0.9rem 0.25rem;
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  margin: 0.5rem 0.9rem 0.35rem;
 }
 
-.mode-option + .sidebar-label {
+.ui-tabs + .sidebar-label {
   margin-top: 1rem;
 }
 
@@ -181,32 +93,14 @@ body {
   align-items: flex-start;
   gap: 0.1rem;
   width: 100%;
-  padding: 0.55rem 0.9rem;
-  background: none;
-  border-radius: var(--inner-radius);
-  color: var(--text);
-  text-align: left;
-}
-
-.mode-option:hover {
-  background: var(--control);
-}
-
-.mode-option.is-active {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.mode-option:focus-visible {
-  outline-offset: 1px;
+  white-space: normal;
 }
 
 .mode-option:disabled {
   cursor: not-allowed;
 }
 
-.mode-option:disabled:not(.is-active) {
-  background: none;
+.mode-option:disabled:not([aria-pressed='true']) {
   opacity: 0.55;
 }
 
@@ -217,14 +111,16 @@ body {
 }
 
 .mode-meta {
-  color: var(--muted);
   font-size: 0.8rem;
   font-weight: 400;
   line-height: 1.35;
 }
 
-.mode-option.is-active .mode-meta {
-  color: inherit;
+.mode-option:not([aria-pressed='true']) .mode-meta {
+  color: var(--muted);
+}
+
+.mode-option[aria-pressed='true'] .mode-meta {
   opacity: 0.75;
 }
 
@@ -249,15 +145,16 @@ body {
     position: static;
     align-self: auto;
     width: auto;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 0.25rem;
   }
 
   .sidebar-label,
-  .mode-option + .sidebar-label {
-    flex-basis: 100%;
-    margin: 0.3rem 0.6rem 0;
+  .ui-tabs + .sidebar-label {
+    margin: 0.3rem 0.6rem 0.3rem;
+  }
+
+  .sidebar .ui-tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
   }
 
   .mode-option {
@@ -286,7 +183,7 @@ body {
 
 /* The size to aim for: fitBoard() in main.ts trims it to whole device pixels per square. */
 .board {
-  width: min(100vw - 2 * var(--gap) - 10px, 75vh, 600px);
+  width: min(100vw - 2 * var(--gap) - 2 * var(--border-width), 75vh, 600px);
   aspect-ratio: 1;
 }
 
@@ -324,53 +221,7 @@ body {
   gap: 0.4rem;
 }
 
-button {
-  margin: 0;
-  padding: 0.45rem 0.85rem;
-  background: var(--control);
-  border: 0;
-  border-radius: var(--inner-radius);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.4;
-  cursor: pointer;
-}
-
-button:hover {
-  background: var(--control-hover);
-}
-
-button:focus-visible {
-  outline-offset: 1px;
-}
-
-button.primary {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-button.primary:hover {
-  background: color-mix(in srgb, var(--accent) 88%, var(--text));
-}
-
-button.link {
-  padding: 0;
-  background: none;
-  color: var(--muted);
-  font-weight: 400;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-
-button.link:hover {
-  color: var(--text);
-  text-decoration-thickness: 2px;
-}
-
-.controls button.link {
+.controls .ui-button.link {
   padding: 0.45rem 0.4rem;
 }
 
@@ -427,8 +278,8 @@ button.link:hover {
   z-index: 10;
   display: grid;
   place-items: center;
-  background: rgb(47 51 49 / 0.55);
-  border-radius: calc(var(--radius) - 5px);
+  background: rgb(51 49 56 / 0.55); /* Graphite */
+  border-radius: calc(var(--radius) - var(--border-width));
 }
 
 .promotion[hidden] {
@@ -499,11 +350,6 @@ body:not([data-variant='points']) .points-only {
   font-variant-numeric: tabular-nums;
 }
 
-.points-bar button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
 /* Training games replace the game panel with their own. */
 body[data-training] .panel > :not(.trainer-ui) {
   display: none;
@@ -557,7 +403,7 @@ body[data-training='coordinates'] #board coords {
   display: none;
 }
 
-.hint button.link {
+.hint .ui-button.link {
   font-size: inherit;
 }
 
@@ -596,7 +442,7 @@ body[data-training='coordinates'] #board coords {
   background-color: var(--square-light);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%238b8880' d='M1 0h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7zM0 1h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6zM1 2h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7zM0 3h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6zM1 4h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7zM0 5h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6zM1 6h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7zM0 7h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6z'/%3E%3C/svg%3E");
   /* Round the corners to fit inside the frame's border. */
-  border-radius: calc(var(--radius) - 5px);
+  border-radius: calc(var(--radius) - var(--border-width));
 }
 
 #board cg-board square.move-dest {
